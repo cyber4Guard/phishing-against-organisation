@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin • Phishing Against Organisation</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <h1>Admin Dashboard</h1>
+      <p class="pill">Sign in to manage questions and view results • Developed by <strong>Cyber4Guard</strong></p>
+      <div id="authBox" class="row">
+        <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="admin@organisation.com" /></div>
+        <div class="field"><label>Password</label><input id="aPass" type="password" placeholder="••••••••" /></div>
+        <div class="row">
+          <button class="btn btn-primary" id="loginBtn">Login</button>
+          <button class="btn btn-ghost" id="logoutBtn" style="display:none">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="adminPanels" style="display:none">
+      <div class="card">
+        <h2>Questions</h2>
+        <form id="qForm" class="row">
+          <div class="field grow"><label>Question text</label><input id="qTextInput" placeholder="e.g., The sender asks for your password. Is this safe?" /></div>
+          <div class="field"><label>Correct Answer</label>
+            <select id="qAnswerInput"><option>Accept</option><option selected>Decline</option></select>
+          </div>
+          <div class="field small"><label>Order</label><input id="qOrderInput" type="number" value="0" /></div>
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Add / Update</button>
+            <button class="btn btn-ghost" type="button" id="qResetBtn">Clear</button>
+            <button class="btn btn-ghost" type="button" id="seedBtn" title="Insert sample questions">Load Sample Data</button>
+          </div>
+        </form>
+        <div class="space"></div>
+        <table id="qTable">
+          <thead><tr><th>Order</th><th>Text</th><th>Answer</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="space"></div>
+
+      <div class="card">
+        <h2>Responses</h2>
+        <table id="rTable">
+          <thead><tr><th>When</th><th>Name</th><th>Email</th><th>Score</th><th>Total</th><th>%</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
